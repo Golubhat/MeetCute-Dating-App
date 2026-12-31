@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbf3f6" id="themeColorMeta">
+  <title>MeetCute — Offline Dating Prototype</title>
+  <link rel="stylesheet" href="/style.css?v=16">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" id="brandHome"><span class="brand-heart">♥</span> MeetCute</a>
+    <span class="offline-pill"><span></span> Offline prototype · v16</span>
+    <div class="top-actions">
+      <button class="btn btn-quiet btn-small theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">🌙 Dark mode</button>
+    </div>
+    <div class="top-actions" id="topActions" hidden>
+      <span id="signedInAs" class="signed-in"></span>
+      <button class="btn btn-quiet btn-small" id="logoutBtn">Sign out</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section id="authView" class="auth-layout">
+      <div class="hero-copy">
+        <p class="eyebrow">A little closer to your kind of connection</p>
+        <h1>Meet people who<br><em>get you.</em></h1>
+        <p class="muted">A local prototype for profiles, preferences and mutual matches. Your CSV data stays on this computer.</p>
+        <div class="hero-points">
+          <span>♡ Your preferences</span><span>♡ Thoughtful matching</span><span>♡ No internet required</span>
+        </div>
+      </div>
+      <div class="panel auth-panel">
+        <div class="auth-tabs">
+          <button class="auth-tab active" data-auth="register">Create account</button>
+          <button class="auth-tab" data-auth="login">Sign in</button>
+        </div>
+        <div id="registerPane">
+          <h2>Create your profile</h2>
+          <p class="muted small">All required fields are marked with *</p>
+          <form id="registerForm">
+            <div class="form-grid">
+              <label>Username * <input name="username" required maxlength="32" autocomplete="username" pattern="[A-Za-z0-9._-]+" title="Letters, numbers, dots, underscores and hyphens; no spaces."></label>
+              <label>Password * <input id="regPassword" name="password" type="password" required minlength="8" maxlength="256" autocomplete="new-password"><small>At least 8 characters</small></label>
+              <label>Confirm password * <input id="regConfirmPassword" name="confirmPassword" type="password" required minlength="8" maxlength="256" autocomplete="new-password"></label>
+              <label>Display name <span class="optional">optional</span><input name="displayName" maxlength="60" placeholder="Defaults to username"></label>
+              <div class="full photo-field"><label>Display picture <span class="optional">optional · JPEG, PNG or WebP · max 2 MB</span><input id="regPhoto" name="displayPicture" type="file" accept="image/jpeg,image/png,image/webp"><small id="regPhotoPreviewWrap" class="photo-preview-wrap" hidden><img id="regPhotoPreview" class="photo-preview" alt="Display picture preview"></small></label><div id="regCropControls" class="crop-controls" hidden><strong>Choose which part appears</strong><label>Left ↔ Right <input id="regPhotoX" type="range" min="0" max="100" value="50"><small>Horizontal: <span id="regPhotoXValue">50%</span></small></label><label>Top ↕ Bottom <input id="regPhotoY" type="range" min="0" max="100" value="50"><small>Vertical: <span id="regPhotoYValue">50%</span></small></label></div></div>
+              <label>Gender *
+                <select name="gender" id="regGender" required><option value="">Choose…</option><option>Man</option><option>Woman</option><option>Other</option></select>
+              </label>
+              <label id="regGenderOtherWrap" hidden>Describe your gender * <input name="genderOther" maxlength="80"></label>
+              <label>Age * <input name="age" type="number" min="18" max="120" required></label>
+              <label>Country * <input name="country" required maxlength="80" placeholder="e.g. India"></label>
+              <label>State * <input name="state" required maxlength="80" placeholder="e.g. Maharashtra"></label>
+              <label>City * <input name="city" required maxlength="80" placeholder="e.g. Mumbai"></label>
+              <div class="field-pair"><label>Height * <div class="height-inputs"><select name="heightFt" aria-label="Height feet" required></select><span>ft</span><select name="heightIn" aria-label="Height inches" required></select><span>in</span></div></label></div>
+              <label>Religion <span class="optional">optional</span><input name="religion" maxlength="80"></label>
+              <label class="full">About me <span class="optional">optional</span><textarea name="aboutMe" maxlength="500" rows="3" placeholder="A little about your interests and personality…"></textarea></label>
+              <label>Looking for * <select name="lookingFor" required><option value="">Choose…</option><option>Man</option><option>Woman</option><option>Everyone</option></select></label>
+              <label>Auto-Swipe * <select name="autoSwipe" required><option value="false">Off — I choose</option><option value="true">On — approve compatible profiles</option></select></label>
+              <label>Minimum age * <input name="ageMin" type="number" min="18" max="120" value="18" required></label>
+              <label>Maximum age * <input name="ageMax" type="number" min="18" max="120" value="99" required></label>
+              <label>Preferred country <span class="optional">optional</span><input name="prefCountry" maxlength="80" placeholder="Any country"></label>
+              <label>Preferred state <span class="optional">optional</span><input name="prefState" maxlength="80" placeholder="Any state"></label>
+              <label>Preferred city <span class="optional">optional</span><input name="prefCity" maxlength="80" placeholder="Any city"></label>
+              <label>Preferred religion <span class="optional">optional</span><input name="prefReligion" maxlength="80" placeholder="Any religion"></label>
+              <div class="full">
+                <label>Preferred height <span class="optional">optional</span></label>
+                <div class="height-range">
+                  <div><small>Minimum</small><div class="height-inputs"><select name="heightMinFt" aria-label="Minimum height feet"><option value="">Any</option></select><span>ft</span><select name="heightMinIn" aria-label="Minimum height inches"><option value="">Any</option></select><span>in</span></div></div>
+                  <div><small>Maximum</small><div class="height-inputs"><select name="heightMaxFt" aria-label="Maximum height feet"><option value="">Any</option></select><span>ft</span><select name="heightMaxIn" aria-label="Maximum height inches"><option value="">Any</option></select><span>in</span></div></div>
+                </div>
+              </div>
+            </div>
+            <p class="privacy-note">Prototype only: use fictional test data. This local app is not a secure public dating service.</p>
+            <button class="btn btn-primary btn-block" type="submit">Create account <span>→</span></button>
+          </form>
+        </div>
+        <div id="loginPane" hidden>
+          <h2>Welcome back</h2><p class="muted small">Sign in to your local profile.</p>
+          <form id="loginForm" class="login-form">
+            <label>Username <input name="username" required autocomplete="username"></label>
+            <label>Password <input name="password" type="password" required autocomplete="current-password"></label>
+            <button class="btn btn-primary btn-block" type="submit">Sign in <span>→</span></button>
+          </form>
+        </div>
+        <div id="authMessage" class="notice" role="status" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section id="appView" hidden>
+      <div class="welcome-row">
+        <div><p class="eyebrow">YOUR LITTLE CORNER</p><h1 id="welcomeTitle">Hello!</h1><p class="muted">Find someone whose world fits with yours.</p></div>
+        <div class="cooldown-chip"><span>⏱</span> Left swipe: <b id="leftCooldownLabel">24h</b> · Unmatch: <b id="unmatchCooldownLabel">48h</b></div>
+      </div>
+      <nav class="app-nav">
+        <button class="nav-tab active" data-view="discover">♡ Discover</button>
+        <button class="nav-tab" data-view="matches">♥ Matches <span id="matchCount" class="count-badge">0</span></button>
+        <button class="nav-tab" data-view="messages">✉ Messages</button>
+        <button class="nav-tab" data-view="profile">☻ My profile</button>
+        <button class="nav-tab" data-view="preferences">⚙ Preferences</button>
+        <button class="nav-tab nav-tab-danger" data-view="account">⚠ Delete account</button>
+      </nav>
+
+      <section id="discoverPane" class="content-pane">
+        <div class="section-heading"><div><h2>People for you</h2><p class="muted">Recommendations that fit both people's preferences.</p></div><button id="refreshDiscover" class="btn btn-quiet">Refresh ↻</button></div>
+        <div id="discoverCards" class="profile-grid"></div>
+        <div id="discoverEmpty" class="empty-state" hidden><div class="empty-icon">♡</div><h3>You're all caught up</h3><p class="muted">There are no eligible profiles right now. Try again later or adjust your preferences.</p></div>
+      </section>
+
+      <section id="matchesPane" class="content-pane" hidden>
+        <div class="section-heading"><div><h2>Your matches</h2><p class="muted">Mutual approvals appear here.</p></div><button id="refreshMatches" class="btn btn-quiet">Refresh ↻</button></div>
+        <div id="matchCards" class="profile-grid"></div>
+        <div id="matchesEmpty" class="empty-state" hidden><div class="empty-icon">♥</div><h3>Your story starts with a spark</h3><p class="muted">When both people approve each other, the match appears here.</p></div>
+      </section>
+
+      <section id="messagesPane" class="content-pane" hidden>
+        <div class="section-heading"><div><h2>Messages</h2><p class="muted">Messages refresh automatically while this tab is open. If a match deletes their account, a read-only notice will appear here.</p></div><button id="refreshMessages" class="btn btn-quiet">Refresh ↻</button></div>
+        <div id="messageMatchList" class="message-match-list"></div>
+        <div id="messageEmpty" class="empty-state" hidden><div class="empty-icon">✉</div><h3>No conversations yet</h3><p class="muted">Once you have a mutual match, you can start messaging here.</p></div>
+        <section id="conversationPanel" class="conversation-panel" hidden>
+          <div class="conversation-header"><div><h3 id="conversationTitle">Conversation</h3><p id="conversationSubtitle" class="muted"></p></div><button id="closeConversation" class="btn btn-quiet btn-small">Close</button></div>
+          <div id="conversationMessages" class="conversation-messages" aria-live="polite"></div>
+          <form id="messageForm" class="message-form">
+            <label class="sr-only" for="messageText">Write a message</label>
+            <textarea id="messageText" maxlength="2000" rows="2" placeholder="Write a message…" required></textarea>
+            <button class="btn btn-primary" type="submit">Send</button>
+          </form>
+          <p class="privacy-note">Messages are stored in local CSV files on this computer. This prototype has no end-to-end encryption.</p>
+        </section>
+      </section>
+
+      <section id="profilePane" class="content-pane" hidden>
+        <div class="section-heading"><div><h2>My profile</h2><p class="muted">Keep your details current.</p></div></div>
+        <div class="panel form-panel">
+          <form id="profileForm">
+            <div class="form-grid">
+              <label>Username <input id="profileUsername" disabled></label>
+              <div class="full photo-editor"><div class="photo-editor-current"><img id="profilePhotoPreview" class="photo-preview" alt="Current display picture" hidden><div id="profilePhotoPlaceholder" class="photo-placeholder">♡</div><div><strong>Display picture</strong><p class="muted small">Optional · JPEG, PNG or WebP · max 2 MB. You can change or remove it anytime.</p></div></div><label>Change display picture <input id="profilePhoto" name="displayPicture" type="file" accept="image/jpeg,image/png,image/webp"></label><div id="profileCropControls" class="crop-controls" hidden><strong>Choose which part appears</strong><label>Left ↔ Right <input id="profilePhotoX" type="range" min="0" max="100" value="50"><small>Horizontal: <span id="profilePhotoXValue">50%</span></small></label><label>Top ↕ Bottom <input id="profilePhotoY" type="range" min="0" max="100" value="50"><small>Vertical: <span id="profilePhotoYValue">50%</span></small></label></div><label class="checkline"><input id="removeProfilePhoto" type="checkbox"> Remove current display picture</label></div>
+              <label>Display name <input name="displayName" maxlength="60" placeholder="Defaults to username"></label>
+              <label>Gender * <select name="gender" id="profileGender" required><option>Man</option><option>Woman</option><option>Other</option></select></label>
+              <label id="profileGenderOtherWrap" hidden>Describe your gender * <input name="genderOther" maxlength="80"></label>
+              <label>Age * <input name="age" type="number" min="18" max="120" required></label>
+              <label>Country * <input name="country" required maxlength="80"></label>
+              <label>State * <input name="state" required maxlength="80"></label>
+              <label>City * <input name="city" required maxlength="80"></label>
+              <label>Height * <div class="height-inputs"><select name="heightFt" required></select><span>ft</span><select name="heightIn" required></select><span>in</span></div></label>
+              <label>Religion <input name="religion" maxlength="80"></label>
+              <label class="full">About me <textarea name="aboutMe" maxlength="500" rows="4"></textarea></label>
+              <label>Auto-Swipe <select name="autoSwipe"><option value="false">Off — I choose</option><option value="true">On — approve compatible profiles</option></select></label>
+            </div>
+            <button class="btn btn-primary" type="submit">Save profile</button>
+          </form>
+        </div>
+      </section>
+
+      <section id="preferencesPane" class="content-pane" hidden>
+        <div class="section-heading"><div><h2>My preferences</h2><p class="muted">A potential match must fit both people's preferences.</p></div></div>
+        <div class="panel form-panel">
+          <form id="preferencesForm">
+            <div class="form-grid">
+              <label>Looking for * <select name="lookingFor" required><option>Man</option><option>Woman</option><option>Everyone</option></select></label>
+              <label>Minimum age * <input name="ageMin" type="number" min="18" max="120" required></label>
+              <label>Maximum age * <input name="ageMax" type="number" min="18" max="120" required></label>
+              <label>Country <span class="optional">blank = any</span><input name="prefCountry" maxlength="80"></label>
+              <label>State <span class="optional">blank = any</span><input name="prefState" maxlength="80"></label>
+              <label>City <span class="optional">blank = any</span><input name="prefCity" maxlength="80"></label>
+              <label>Religion <span class="optional">blank = any</span><input name="prefReligion" maxlength="80"></label>
+              <div class="full">
+                <label>Height range <span class="optional">blank = any</span></label>
+                <div class="height-range">
+                  <div><small>Minimum</small><div class="height-inputs"><select name="heightMinFt"><option value="">Any</option></select><span>ft</span><select name="heightMinIn"><option value="">Any</option></select><span>in</span></div></div>
+                  <div><small>Maximum</small><div class="height-inputs"><select name="heightMaxFt"><option value="">Any</option></select><span>ft</span><select name="heightMaxIn"><option value="">Any</option></select><span>in</span></div></div>
+                </div>
+              </div>
+            </div>
+            <button class="btn btn-primary" type="submit">Save preferences</button>
+          </form>
+        </div>
+      </section>
+      <section id="accountPane" class="content-pane" hidden>
+        <div class="section-heading"><div><h2>Account & privacy</h2><p class="muted">Manage your local account and its stored data.</p></div></div>
+        <div class="panel form-panel danger-panel">
+          <p><strong>Delete your account permanently</strong></p>
+          <p class="muted small">This removes your account, profile, preferences, swipes, matches and messages from this app's CSV files. This action cannot be undone. Export or back up nothing unless you intentionally want to retain a copy.</p>
+          <form id="deleteAccountForm">
+            <label>Type your exact username to confirm <input name="confirmUsername" required autocomplete="off"></label>
+            <label>Password <input name="password" type="password" required autocomplete="current-password"></label>
+            <label class="checkline"><input name="confirmDelete" type="checkbox" required> I understand this permanently deletes my account and associated data.</label>
+            <button class="btn btn-danger" type="submit">Delete my account</button>
+          </form>
+        </div>
+      </section>
+
+      <div id="appMessage" class="notice" role="status" aria-live="polite"></div>
+    </section>
+    <footer><span>MeetCute local prototype</span><span>CSV files are stored in the app's <code>data/</code> folder.</span></footer>
+  </main>
+  <script src="/app.js?v=16"></script>
+</body>
+</html>
