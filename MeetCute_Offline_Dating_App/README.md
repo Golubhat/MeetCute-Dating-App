@@ -10,8 +10,9 @@ This is a local-only, responsive web app prototype. A small Python runtime serve
 1. Extract the ZIP into a folder, for example `C:\MeetCute`.
 2. Open that folder in File Explorer.
 3. Double-click `run_windows.bat`.
-4. Your browser should open `http://127.0.0.1:8000`.
-5. Keep the terminal window open while using the app. Close it with Ctrl+C when finished.
+4. If internet connection isn't there: Open browser, type `http://127.0.0.0:8000` & press enter.
+5. If internet connection is there: Open browser, type `http://[IPv4 address]:8000` & press enter.
+6. Keep the terminal window open while using the app. Close it with Ctrl+C when finished.
 
 If double-clicking does not work, open Command Prompt in the folder and run:
 `py -3 server.py`
